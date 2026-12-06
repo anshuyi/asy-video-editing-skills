@@ -48,6 +48,8 @@
 
 新版在原有 36 个代码镜头之外，新增 12 个现代动效组件。讲操作可以逐步显示进度，讲对比可以并排展示两种结果。支持亮色和暗色主题，真人画面可在右侧大窗、左侧半屏和左下圆窗间切换。
 
+新版会自动校准口播音量，并限制人声峰值。背景音乐、转场和点击音效的默认音量已调低，可在工程里用 `bgm_db` 单独调节背景音乐。
+
 运行现代动效建议使用 Windows，并准备 Chrome 或 Edge、FFmpeg 和 FFprobe。Python 环境需要 `aiohttp`、`websockets`、`opencv-python`、`numpy` 和 `Pillow`。
 
 [![横屏口播实操经典镜头样片，进度线跟随口播切换步骤](docs/samples/05.gif)](https://anshuyi.github.io/asy-video-editing-skills/#skill-05)
