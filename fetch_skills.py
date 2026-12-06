@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 
-RELEASE = "https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.02/"
+RELEASE = "https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.06/"
 MANIFEST = Path(__file__).resolve().with_name("manifest.json")
 
 
@@ -24,13 +24,13 @@ def packages():
     result = {}
     for entry in entries:
         name = entry["name"]
-        if not re.fullmatch(r"0[1-6]-[a-z0-9-]+\.zip", name):
+        if not re.fullmatch(r"0[1-7]-[a-z0-9-]+\.zip", name):
             raise ValueError("Invalid file name in manifest")
         if not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]) or not 0 < entry["size"] < 2**31:
             raise ValueError("Invalid package digest or size")
         result[name[:2]] = entry
-    if len(entries) != 6 or len(result) != 6:
-        raise ValueError("Expected six distinct package IDs in manifest")
+    if len(entries) != 7 or len(result) != 7:
+        raise ValueError("Expected seven distinct package IDs in manifest")
     return result
 
 
@@ -112,7 +112,7 @@ def unpack(path, output, password, tool):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("ids", nargs="*", help="01 to 06; omit to unpack all six")
+    cli.add_argument("ids", nargs="*", help="01 to 07; omit to unpack all seven")
     cli.add_argument("--out", type=Path, default=Path("ASY-Editing-Skills"), help="Separate package workspace")
     cli.add_argument("--password-stdin", action="store_true", help="Read one line from standard input")
     cli.add_argument("--local-source", type=Path, help="Use already downloaded official ZIPs")
@@ -120,7 +120,7 @@ def main():
     entries = packages()
     ids = list(dict.fromkeys(args.ids)) if args.ids else sorted(entries)
     if any(i not in entries for i in ids):
-        cli.error("Choose package numbers 01 to 06")
+        cli.error("Choose package numbers 01 to 07")
     tool = archive_tool()
     if not args.password_stdin and not sys.stdin.isatty():
         cli.error("Use --password-stdin in a non-interactive terminal")
