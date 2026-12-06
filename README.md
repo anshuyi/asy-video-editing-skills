@@ -44,13 +44,15 @@
 
 [播放样片（10.1 秒）](https://anshuyi.github.io/asy-video-editing-skills/#skill-04) · [下载这款 Skill](https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.02/04-independent-talking-head.zip)
 
-### 05 · 横屏口播实操 · 36 个代码镜头
+### 05 · 十一横屏口播实操剪辑 · 现代动效升级版
 
-横屏实操与代码动效。从争取播放到积累粉丝，进度线跟随讲解切换步骤。
+新版在原有 36 个代码镜头之外，新增 12 个现代动效组件。讲操作可以逐步显示进度，讲对比可以并排展示两种结果。支持亮色和暗色主题，真人画面可在右侧大窗、左侧半屏和左下圆窗间切换。
 
-[![横屏口播实操 · 36 个代码镜头样片](docs/samples/05.gif)](https://anshuyi.github.io/asy-video-editing-skills/#skill-05)
+运行现代动效建议使用 Windows，并准备 Chrome 或 Edge、FFmpeg 和 FFprobe。Python 环境需要 `aiohttp`、`websockets`、`opencv-python`、`numpy` 和 `Pillow`。
 
-[播放样片（10.0 秒）](https://anshuyi.github.io/asy-video-editing-skills/#skill-05) · [下载这款 Skill](https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.02/05-landscape-36-scenes.zip)
+[![横屏口播实操经典镜头样片，进度线跟随口播切换步骤](docs/samples/05.gif)](https://anshuyi.github.io/asy-video-editing-skills/#skill-05)
+
+[播放经典镜头样片（10.0 秒）](https://anshuyi.github.io/asy-video-editing-skills/#skill-05) · [下载现代动效升级版](https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.02/05-landscape-36-scenes.zip)
 
 ### 06 · 十一原声手绘 · Windows x64
 
