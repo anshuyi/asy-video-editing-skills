@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 
-RELEASE = "https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.06/"
+RELEASE = "https://github.com/anshuyi/asy-video-editing-skills/releases/download/v2026.12.13/"
 MANIFEST = Path(__file__).resolve().with_name("manifest.json")
 
 
@@ -24,13 +24,13 @@ def packages():
     result = {}
     for entry in entries:
         name = entry["name"]
-        if not re.fullmatch(r"0[1-7]-[a-z0-9-]+\.zip", name):
+        if not re.fullmatch(r"0[1-6]-[a-z0-9-]+\.zip", name):
             raise ValueError("Invalid file name in manifest")
         if not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]) or not 0 < entry["size"] < 2**31:
             raise ValueError("Invalid package digest or size")
         result[name[:2]] = entry
-    if len(entries) != 7 or len(result) != 7:
-        raise ValueError("Expected seven distinct package IDs in manifest")
+    if len(entries) != 6 or len(result) != 6:
+        raise ValueError("Expected six distinct package IDs in manifest")
     return result
 
 
@@ -103,7 +103,7 @@ def unpack(path, output, password, tool):
             args = [program, "x", "-y", "-p" + password, "-o" + str(staged), str(path)]
         proc = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if proc.returncode:
-            raise ValueError("解压失败。请核对激活码和磁盘空间后重试。")
+            raise ValueError("解压失败。请核对解压码和磁盘空间后重试。")
         if not (staged / "安装.cmd").is_file():
             raise ValueError("Package lacks the expected installation entry")
         staged.rename(target)
@@ -112,7 +112,7 @@ def unpack(path, output, password, tool):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("ids", nargs="*", help="01 to 07; omit to unpack all seven")
+    cli.add_argument("ids", nargs="*", help="01 to 06; omit to unpack all six")
     cli.add_argument("--out", type=Path, default=Path("ASY-Editing-Skills"), help="Separate package workspace")
     cli.add_argument("--password-stdin", action="store_true", help="Read one line from standard input")
     cli.add_argument("--local-source", type=Path, help="Use already downloaded official ZIPs")
@@ -120,11 +120,11 @@ def main():
     entries = packages()
     ids = list(dict.fromkeys(args.ids)) if args.ids else sorted(entries)
     if any(i not in entries for i in ids):
-        cli.error("Choose package numbers 01 to 07")
+        cli.error("Choose package numbers 01 to 06")
     tool = archive_tool()
     if not args.password_stdin and not sys.stdin.isatty():
         cli.error("Use --password-stdin in a non-interactive terminal")
-    password = sys.stdin.readline().rstrip("\r\n") if args.password_stdin else getpass.getpass("安装包激活码: ")
+    password = sys.stdin.readline().rstrip("\r\n") if args.password_stdin else getpass.getpass("课程解压码: ")
     if not password:
         cli.error("Missing package password")
     output = args.out.resolve()

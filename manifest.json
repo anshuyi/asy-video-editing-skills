@@ -1,37 +1,32 @@
 [
   {
     "name": "01-character-explainer-workbuddy.zip",
-    "size": 8338188,
-    "sha256": "47f974c2a0d83b419da24baa576386c0868d6fe0138232d31ceb6ba46cda84d4"
+    "size": 8349015,
+    "sha256": "98e627535db9778058361ca9eb76af1f0ff296c13e63a7716ef8031a92b6c0c8"
   },
   {
     "name": "02-handdrawn-presenter-workbuddy.zip",
-    "size": 6634935,
-    "sha256": "ba4572bac99c0033d903e601ee5493d52cb10befbf137f85ec1088d0f88ad599"
+    "size": 6646541,
+    "sha256": "d2a99aa6c13322e7e6641b098e9d33031295a06e3e92a5414245b233dfa68c8f"
   },
   {
     "name": "03-round-window-workbuddy.zip",
-    "size": 418595,
-    "sha256": "48b221f304f9089906bcf80bff7a1a73eed59aa485747f0c76eaeb4903026cfd"
+    "size": 429335,
+    "sha256": "76364e0c896bb5e2fb3e3528e4894c15558023b87d1cd7b3071cb7179bb4ca8d"
   },
   {
     "name": "04-independent-talking-head.zip",
-    "size": 92869571,
-    "sha256": "f15914156a6efb061f99ee6a3f0e8a5009ea9d063cf202c19e76381c9ee423dc"
+    "size": 92881191,
+    "sha256": "e6ebfc482864288a21e9c01f88943d10d59da94f7de7d6955100a8c7d08d32b8"
   },
   {
     "name": "05-landscape-36-scenes.zip",
-    "size": 2705835,
-    "sha256": "1c58637bf4622348802c95c7283611d24d3f523b23858255790068ed6953c3bf"
+    "size": 2717822,
+    "sha256": "136c7bba6c2df3ceffc486af01ee3d79878e583d505f2c0b626f41ac7d628a5f"
   },
   {
     "name": "06-original-voice-handdrawn-windows.zip",
-    "size": 12227923,
-    "sha256": "27121e91994df67b86182afc93cb5ed017c24f6b1b2bba9c4c5c63cee52ead21"
-  },
-  {
-    "name": "07-bianbai-story-editor.zip",
-    "size": 402741,
-    "sha256": "5fd2adeceadca90ebf982c0de3b064283c0262f258bac9c481316a2ed33fd1ad"
+    "size": 12240340,
+    "sha256": "e67757978336fbba9f900bf3d23deab3f73f37023405e4edcfd95a006a75d539"
   }
 ]
